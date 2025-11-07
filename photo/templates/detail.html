@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ object.title }} | Photo Detail{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <!-- Tiêu đề -->
+      <h2 class="mb-3 text-center">{{ object.title }}</h2>
+
+      <!-- Bình luận -->
+      <p class="text-muted text-center">{{ object.comment }}</p>
+
+      <!-- Thời gian đăng -->
+      <p class="text-center mb-4">{{ object.posted_at }} に投稿</p>
+
+      <!-- Ảnh 1 -->
+      {% if object.image1 %}
+        <div class="text-center mb-4">
+          <img src="{{ object.image1.url }}" 
+               alt="{{ object.title }}" 
+               class="img-fluid rounded shadow"
+               style="max-height: 600px; object-fit: contain;">
+        </div>
+      {% endif %}
+
+      <!-- Ảnh 2 -->
+      {% if object.image2 %}
+        <div class="text-center mb-4">
+          <img src="{{ object.image2.url }}" 
+               alt="{{ object.title }}" 
+               class="img-fluid rounded shadow"
+               style="max-height: 600px; object-fit: contain;">
+        </div>
+      {% endif %}
+      {% if request.user == object.user  %}
+      <form method="POST">
+        <a href="{% url 'photo:photo_delete' object.pk %}" class="btn btn-primary my-2">削除する</a>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

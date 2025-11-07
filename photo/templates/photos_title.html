@@ -1,0 +1,30 @@
+<!-- タイトルとナビゲーションボタン -->
+<section class="py-5 text-center container">
+  <div class="row py-lg-5">
+    <div class="col-lg-6 col-md-8 mx-auto">
+      <h1 class="fw-light">Photo Gallery</h1>
+      <p class="lead text-body-secondary">
+        コメントを見て写真に描かれた世界に思いを馳せましょう。<br>
+        素敵な写真とコメントをお待ちしています。
+      </p>
+
+      <!-- flex container cho nút -->
+      <div class="d-flex justify-content-center gap-2">
+        {% if user.is_authenticated %}
+          <!-- ボタン: 投稿する -->
+          <a href="{% url 'photo:post' %}" class="btn btn-primary">投稿する</a>
+
+          <!-- フォーム: ログアウト (POST) -->
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary">ログアウト</button>
+          </form>
+
+        {% else %}
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary">今すぐサインアップ</a>
+          <a href="{% url 'accounts:login' %}" class="btn btn-secondary">登録済みはログイン</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
